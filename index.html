@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>Item Display</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="json/item-list.js"></script>
+</head>
+
+<body>
+
+  <div class="main-container">
+
+    <h2>Item Display</h2>
+
+    <select id="item-list" class="select"></select>
+
+    <hr>
+
+    <div class="prop-row">
+      <div class="prop-name">ID</div>
+      <div id="item-id" class="prop-value"></div>
+    </div>
+
+    <div class="prop-row">
+      <div class="prop-name">Name</div>
+      <div id="item-name" class="prop-value"></div>
+    </div>
+
+    <div class="prop-row">
+      <div class="prop-name">Category</div>
+      <div id="item-category" class="prop-value"></div>
+    </div>
+
+    <div class="prop-row">
+      <div class="prop-name">Inventory Amt.</div>
+      <div id="item-inventory" class="prop-value"></div>
+    </div>
+
+    <div class="prop-row">
+      <div class="prop-name">List Price</div>
+      <div id="item-price" class="prop-value"></div>
+    </div>
+
+  </div>
+
+  <script>
+
+    const select = document.getElementById("item-list");
+
+    function clearData() {
+      document.getElementById("item-id").textContent = "";
+      document.getElementById("item-name").textContent = "";
+      document.getElementById("item-category").textContent = "";
+      document.getElementById("item-inventory").textContent = "";
+      document.getElementById("item-price").textContent = "";
+    }
+
+    let options = '<option value=""></option>';
+
+    for (let i = 0; i < items.length; i++) {
+      options += `
+        <option value="${items[i].id}">
+          ${items[i].name}
+        </option>
+      `;
+    }
+
+    select.innerHTML = options;
+
+    clearData();
+
+    select.addEventListener("change", function () {
+
+      const selectedId = this.value;
+
+      if (selectedId === "") {
+        clearData();
+        return;
+      }
+
+      const item = items.find(
+        item => item.id == selectedId
+      );
+
+      document.getElementById("item-id").textContent = item.id;
+      document.getElementById("item-name").textContent = item.name;
+      document.getElementById("item-category").textContent = item.category;
+      document.getElementById("item-inventory").textContent = item.inventory;
+      document.getElementById("item-price").textContent = item.price;
+    });
+
+  </script>
+
+</body>
+
+</html>
